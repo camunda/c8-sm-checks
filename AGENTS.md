@@ -54,4 +54,4 @@ No path needs a review from a specific team. The repository has no `CODEOWNERS` 
 - lychee with `-c ./lychee-links.toml` over `*.md` and `./**/*.md`: `links.yml`.
 - The `todos` CLI on the lines that a PR adds: `internal_global_pr_todo_checker.yml`, through `todo-checker-global.yml` of camunda/infraex-common-config.
 - `.tool-versions` pins `pre-commit` and `just`. `lint-global.yml` fails when `pre-commit` has a different version. `.pre-commit-config.yaml` pins each hook repository with `rev`. The `actionlint-docker` hook needs Docker.
-- `links.yml` runs lychee from a pinned `lycheeverse/lychee` Docker image (Renovate tracks it). No file pins `jq` or `yq` for a local run.
+- `links.yml` runs the `lychee-link-check` action of camunda/infraex-common-config, which pins the lychee image. No file pins `jq` or `yq` for a local run.
