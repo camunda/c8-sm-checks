@@ -20,7 +20,7 @@ jobs:
     lint:
         name: links-check
         runs-on: ubuntu-latest
-        # `issues: write` is for the scheduled failure path only: `gh issue create` opens
+        # `issues: write` is for the scheduled failure path only: the link check opens
         # the "Link Checker Report" issue, and `report-failure-on-slack` reads the
         # `silence: <workflow>` issues to decide whether the alert is muted.
         permissions:
