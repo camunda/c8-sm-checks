@@ -34,6 +34,11 @@ No path needs a review from a specific team. The repository has no `CODEOWNERS` 
 - `links.yml` runs on each push, each month, on PRs that change it, or manually. A failed scheduled run opens an issue and posts to Slack.
 - `crev-review.yml` calls `crev-review-global.yml` of camunda/infraex-common-config when a PR comment is `/crev` or starts with `/crev `.
 
+## GitHub Actions policy
+
+- `uses:` may reference only `actions/*`, `github/*`, `camunda/*` and local `./` actions. SMX does not accept other third-party actions: replace them with a `camunda/*` composite, an `actions/*` equivalent, or a `run:` step with a pinned, Renovate-tracked tool.
+- Pin each action to a full commit SHA (`.github/zizmor.yml`).
+
 ## Commit rules
 
 - Commit titles use Conventional Commits with a scope: `type(scope): summary`. Source: the `conventional-pre-commit` hook (`--strict --force-scope`, stage `commit-msg`) in `.pre-commit-config.yaml`. It permits its default types, for example `feat`, `fix`, `docs`, `ci` and `chore`.
@@ -49,4 +54,4 @@ No path needs a review from a specific team. The repository has no `CODEOWNERS` 
 - lychee with `-c ./lychee-links.toml` over `*.md` and `./**/*.md`: `links.yml`.
 - The `todos` CLI on the lines that a PR adds: `internal_global_pr_todo_checker.yml`, through `todo-checker-global.yml` of camunda/infraex-common-config.
 - `.tool-versions` pins `pre-commit` and `just`. `lint-global.yml` fails when `pre-commit` has a different version. `.pre-commit-config.yaml` pins each hook repository with `rev`. The `actionlint-docker` hook needs Docker.
-- No file pins `jq`, `yq` or lychee for a local run.
+- `links.yml` runs lychee from a pinned `lycheeverse/lychee` Docker image (Renovate tracks it). No file pins `jq` or `yq` for a local run.
