@@ -221,9 +221,8 @@ Options:
 
 To manage the specific versions of this project, we use the following tools:
 
-- **[asdf](https://asdf-vm.com/)** version manager (see the [installation guide](https://asdf-vm.com/guide/getting-started.html)).
 - **[just](https://github.com/casey/just)** as a command runner
-  You can install all required plugins:
+  You can install the tools of `.tool-versions` from their vendors' release pages, without asdf. The tools go to `~/.camunda-tools/bin`, so add that folder to your `PATH`:
   ```bash
   just install-tooling
   ```
