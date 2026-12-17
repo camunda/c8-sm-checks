@@ -53,10 +53,12 @@ No path needs a review from a specific team. The repository has no `CODEOWNERS` 
 
 ## Companion PRs
 
-- **Backports:** this repo has no release branches and no version
-  directories. All changes go to `main`, so no backport PR is needed.
-- **Docs:** when a PR changes user-visible behavior, configuration, values, or
-  procedures, also open the matching PR in
-  [camunda/camunda-docs](https://github.com/camunda/camunda-docs) (correct
-  versioned folders) and cross-link both PRs.
-- If no docs PR is needed, state why in one line in the PR body.
+- **Backports:** this repo has no release branches: releases are tags from
+  `main`. A fix for an old version uses a dedicated branch (`MAINTENANCE.md`,
+  "Bug Fixes on Old Versions"). Open that PR in the same session as the `main`
+  PR and link both PRs.
+- **Docs:** update `README.md` in the same PR. When the change affects the
+  camunda-docs pages listed in `MAINTENANCE.md`, also open the matching PR in
+  [camunda/camunda-docs](https://github.com/camunda/camunda-docs) and
+  cross-link both PRs.
+- If no backport or docs change is needed, state why in one line in the PR body.
