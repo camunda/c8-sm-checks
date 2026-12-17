@@ -50,3 +50,15 @@ No path needs a review from a specific team. The repository has no `CODEOWNERS` 
 - The `todos` CLI on the lines that a PR adds: `internal_global_pr_todo_checker.yml`, through `todo-checker-global.yml` of camunda/infraex-common-config.
 - `.tool-versions` pins `pre-commit`, `just` and each tool that a hook runs. `lint-global.yml` installs them and fails when `pre-commit` has a different version. All hooks except the local ones come from camunda/infraex-common-config at the `rev` in `.pre-commit-config.yaml`, and none needs Docker.
 - No file pins `jq`, `yq` or lychee for a local run.
+
+## Companion PRs
+
+- **Backports:** this repo has no release branches: releases are tags from
+  `main`. A fix for an old version uses a dedicated branch (`MAINTENANCE.md`,
+  "Bug Fixes on Old Versions"). Open that PR in the same session as the `main`
+  PR and link both PRs.
+- **Docs:** update `README.md` in the same PR. When the change affects the
+  camunda-docs pages listed in `MAINTENANCE.md`, also open the matching PR in
+  [camunda/camunda-docs](https://github.com/camunda/camunda-docs) and
+  cross-link both PRs.
+- If no backport or docs change is needed, state why in one line in the PR body.
