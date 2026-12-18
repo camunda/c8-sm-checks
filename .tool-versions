@@ -19,7 +19,7 @@ camunda-yamlfmt 0.17.21
 
 just 1.59.0
 
-nodejs 24.22.3
+nodejs 26.15.1
 
 pre-commit 4.7.0
 
